@@ -1,0 +1,195 @@
+/* ==========================================
+        CartSidebar - Premium Smooth Styles
+   ========================================== */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--color-overlay);
+    z-index: 2000;
+    display: flex;
+    justify-content: flex-end;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeInOverlay 0.35s ease-out;
+}
+
+.cart-sidebar {
+    width: 400px;
+    height: 100%;
+    background: var(--color-bg);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    animation: slideInSidebar 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border-light);
+    padding-bottom: 24px;
+}
+
+.cart-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.close-btn {
+    background: var(--color-bg-secondary);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--color-bg-tertiary);
+    transform: scale(1.05);
+}
+
+.cart-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 0;
+}
+
+.empty-msg {
+    color: var(--color-text-muted);
+    font-size: 15px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border-light);
+    padding-bottom: 20px;
+    animation: fadeInItem 0.4s ease-out;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--color-bg-secondary);
+    padding: 8px;
+    box-shadow: var(--shadow-xs);
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.item-info p {
+    font-size: 13.5px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--color-error);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 8px;
+    transition: color 0.2s ease;
+}
+
+.remove-btn:hover {
+    color: var(--color-error-text);
+    text-decoration: underline;
+}
+
+.cart-footer {
+    border-top: 1px solid var(--color-border-light);
+    padding-top: 24px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: var(--color-text);
+}
+
+.total-row span:last-child {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    border: none;
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow-accent);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkout-btn:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-accent);
+}
+
+.checkout-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.checkout-btn:disabled {
+    background: var(--color-text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+               KEYFRAMES
+   ========================================== */
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInSidebar {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes fadeInItem {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,232 @@
+/* ==========================================
+        OrdersPage - Sleek Premium CSS
+   ========================================== */
+
+.orders-page {
+    padding-top: 100px;
+    padding-bottom: 80px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.orders-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Tarjeta de Pedido */
+.order-card {
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-bg);
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--color-border-light);
+}
+
+.order-info h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 6px 0;
+}
+
+.order-date {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.order-financials {
+    text-align: right;
+}
+
+.order-total {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.order-status {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+/* ==========================================
+            MODAL DE DETALLE DE PEDIDO
+   ========================================== */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-overlay);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.order-detail-modal {
+    background: var(--color-bg);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-close-x {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: var(--color-bg-secondary);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    transition: background-color 0.2s ease;
+}
+
+.modal-close-x:hover {
+    background: var(--color-bg-tertiary);
+}
+
+.modal-header {
+    margin-bottom: 24px;
+}
+
+.modal-header h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 8px 0;
+    padding-right: 48px; /* Espacio para el botón ✕ (32px ancho + margen) */
+}
+
+.modal-meta {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.modal-divider {
+    height: 1px;
+    background: var(--color-border-light);
+    margin: 20px 0;
+}
+
+.items-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 16px;
+}
+
+.order-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.item-details h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 2px 0;
+}
+
+.item-qty-price {
+    font-size: 13.5px;
+    color: var(--color-text-muted);
+}
+
+.item-subtotal {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+}
+
+.modal-total-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.modal-total-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/* ==========================================
+               KEYFRAMES
+   ========================================== */
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

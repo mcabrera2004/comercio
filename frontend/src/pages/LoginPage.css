@@ -1,0 +1,277 @@
+/* ==========================================
+   AUTH PAGES — Login & Register Premium
+   ========================================== */
+
+
+
+/* Fondo con gradiente animado sutil */
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        var(--color-bg-secondary) 0%,
+        var(--color-bg-tertiary) 40%,
+        var(--color-bg-secondary) 70%,
+        var(--color-bg-tertiary) 100%
+    );
+    background-size: 300% 300%;
+    animation: gradientShift 10s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoración de fondo */
+.auth-page::before {
+    content: '';
+    position: fixed;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--color-accent-light) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-page::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    left: -80px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--color-accent-light) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Botón de volver */
+.auth-back {
+    position: relative;
+    z-index: 1;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    max-width: 440px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    transition: color 0.2s ease, transform 0.2s ease;
+    text-align: left;
+    letter-spacing: -0.01em;
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-back:hover {
+    color: var(--color-text);
+    transform: translateX(-3px);
+}
+
+/* Card del formulario — con animación de entrada */
+.auth-card {
+    position: relative;
+    z-index: 1;
+    background: var(--color-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 22px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border-light);
+
+    /* Animación de entrada */
+    animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.auth-card--wide {
+    max-width: 540px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auth-logo {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+}
+
+.auth-logo span {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.auth-titulo {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--color-text);
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+}
+
+.auth-subtitulo {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Formulario */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-left: 2px;
+    letter-spacing: 0.01em;
+}
+
+/* Inputs con ring de foco elegante */
+.auth-form input,
+.auth-form select {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 11px;
+    padding: 13px 15px;
+    font-size: 15px;
+    color: var(--color-text);
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-weight: 400;
+}
+
+.auth-form input:hover,
+.auth-form select:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+    background-color: var(--color-bg);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+/* Botón submit */
+.auth-submit {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    border: none;
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    transition: opacity 0.2s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+    margin-top: 8px;
+    box-shadow: var(--shadow-accent);
+
+    display: block;
+    width: auto;
+    min-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-submit:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-accent);
+}
+
+.auth-submit:active {
+    transform: scale(0.97) translateY(0);
+    box-shadow: var(--shadow-xs);
+}
+
+.auth-submit:disabled {
+    background: var(--color-text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Links */
+.auth-link {
+    background: none;
+    border: none;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: opacity 0.2s;
+}
+
+.auth-link:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+}
+
+/* Mensajes de error */
+.form-input--error {
+    border-color: var(--color-error) !important;
+    background-color: var(--color-error-bg) !important;
+    box-shadow: 0 0 0 3px var(--color-error-bg) !important;
+}
+
+.form-error {
+    font-size: 12px;
+    color: var(--color-error);
+    margin-left: 4px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 36px 24px;
+        border-radius: 18px;
+    }
+    .form-fila {
+        grid-template-columns: 1fr;
+    }
+    .auth-submit {
+        width: 100%;
+    }
+}

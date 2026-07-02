@@ -1,0 +1,201 @@
+/* ==========================================
+        CardProductos - Premium Elegant Styles
+   ========================================== */
+
+.card-producto {
+  background: var(--color-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--color-border-light);
+
+  /* Stagger animation — el delay se pasa como style desde el padre */
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-producto:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border);
+}
+
+.producto-imagen-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.producto-imagen {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-producto:hover .producto-imagen {
+  transform: scale(1.04);
+}
+
+.producto-categoria {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-text-inverse);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.producto-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.producto-nombre {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+  max-height: 2.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  transition: color 0.2s ease;
+}
+
+.producto-descripcion {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  margin: 0 0 12px 0;
+  line-height: 1.45;
+  max-height: 2.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.producto-rating {
+  margin: 4px 0 12px 0;
+}
+
+.stars {
+  font-size: 13px;
+  color: var(--color-warning);
+  font-weight: 600;
+  background: var(--color-bg-secondary);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.producto-stock {
+  margin: 4px 0 16px 0;
+}
+
+.en-stock {
+  color: var(--color-success-text);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--color-success-bg);
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.sin-stock {
+  color: var(--color-error-text);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--color-error-bg);
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.producto-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.producto-precio {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.btn-agregar {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  font-size: 14px;
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-agregar:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-agregar:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-agregar:disabled {
+  background: var(--color-text-muted);
+  color: var(--color-text-inverse);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.producto-imagen-link,
+.producto-nombre-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.producto-nombre-link:hover .producto-nombre {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Micro-animación de feedback de compra */
+.btn-agregar.agregado-exito {
+  background: var(--color-success) !important;
+  color: var(--color-text-inverse) !important;
+  border-color: var(--color-success) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transform: scale(1.04) translateY(-1px) !important;
+}

@@ -1,0 +1,91 @@
+/* ==========================================
+   PROFILE PAGE — Estilos específicos
+   ========================================== */
+
+/* Preview del avatar actual */
+.profile-avatar-preview {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.profile-avatar-preview__img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-bg);
+    box-shadow:
+        0 0 0 3px var(--color-accent),
+        var(--shadow-accent);
+    display: block;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-avatar-preview__img:hover {
+    transform: scale(1.04);
+}
+
+/* Badge de verificación sobre el avatar */
+.profile-avatar-preview__badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    border: 2.5px solid var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Divider entre secciones */
+.profile-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border-light);
+    margin: 4px 0;
+}
+
+/* Skeleton loader */
+.profile-skeleton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 50px 40px;
+}
+
+.profile-skeleton__avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--color-skeleton-bg) 25%, var(--color-skeleton-shine) 50%, var(--color-skeleton-bg) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+}
+
+.profile-skeleton__line {
+    height: 14px;
+    border-radius: 7px;
+    width: 70%;
+    background: linear-gradient(90deg, var(--color-skeleton-bg) 25%, var(--color-skeleton-shine) 50%, var(--color-skeleton-bg) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+}
+
+.profile-skeleton__line--wide {
+    width: 90%;
+    height: 18px;
+}
+
+.profile-skeleton__line--narrow {
+    width: 45%;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
